@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Controle</title>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Painel</h1>
+  </header>
+
+  <!-- Conteúdo -->
+  <main class="content" id="content">
+
+  </main>
+
+  <!-- Menu inferior -->
+<div class="bottom-nav">
+  <button onclick="navigate('dashboard')" class="active">
+    <i data-lucide="home"></i>
+  </button>
+
+  <button onclick="navigate('novaVenda')">
+    <i data-lucide="plus-circle"></i>
+  </button>
+
+  <button onclick="navigate('produtos')">
+    <i data-lucide="list"></i>
+  </button>
+
+</div>
+
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

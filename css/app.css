@@ -1,0 +1,464 @@
+/* =========================
+   RESET
+========================= */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #f5f5f7, #e9e9ee);
+  color: #1c1c1e;
+  overscroll-behavior-y: none;
+}
+
+/* =========================
+   ESTRUTURA
+========================= */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  padding: 28px 20px 12px 20px;
+  background: #f2f2f7;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+.content {
+  flex: 1;
+  padding: 8px 16px 120px 16px;
+  overflow-y: auto;
+  .content {
+  -webkit-overflow-scrolling: touch;
+}
+}
+
+/* =========================
+   CARD PADRÃO
+========================= */
+.card {
+  background: #ffffff;
+  padding: 26px 22px;
+  border-radius: 26px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.04);
+  margin-bottom: 22px;
+  transition: transform 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.99);
+}
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8e8e93;
+  margin: 0;
+}
+
+.card h2 {
+  margin: 8px 0 0 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* =========================
+   FORM
+========================= */
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8e8e93;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #e5e5ea;
+  background: #f9f9fb;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #007aff;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0,122,255,0.1);
+}
+
+/* =========================
+   BOTÃO PRINCIPAL
+========================= */
+button {
+  width: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  border: none;
+  background: #000000;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  transition: all 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.card button {
+  margin-top: 18px;
+}
+
+/* =========================
+   MENU INFERIOR (Glass)
+========================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid #e5e5ea;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  color: #8e8e93;
+  transition: 0.2s ease;
+}
+
+.bottom-nav button.active {
+  color: #000;
+  transform: scale(1.15);
+}
+
+.bottom-nav svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+/* =========================
+   DASHBOARD GLASS CARD
+========================= */
+.dashboard-card {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.dashboard-card:active {
+  transform: scale(0.98);
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 12px 50px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   CLIENTE HEADER
+========================= */
+.cliente-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cliente-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.cliente-total {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Chevron animado */
+.chevron {
+  transition: transform 0.3s ease;
+  font-size: 18px;
+  color: #8e8e93;
+}
+
+.chevron.rotate {
+  transform: rotate(90deg);
+}
+
+/* =========================
+   PARCELAS ANIMAÇÃO
+========================= */
+.parcelas-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.parcelas-container.open {
+  max-height: 800px;
+  opacity: 1;
+  margin-top: 18px;
+}
+
+.parcela-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.parcelas-container.open .parcela-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.parcelas-container.open .parcela-item:nth-child(1) { transition-delay: 0.05s; }
+.parcelas-container.open .parcela-item:nth-child(2) { transition-delay: 0.1s; }
+.parcelas-container.open .parcela-item:nth-child(3) { transition-delay: 0.15s; }
+.parcelas-container.open .parcela-item:nth-child(4) { transition-delay: 0.2s; }
+.parcelas-container.open .parcela-item:nth-child(5) { transition-delay: 0.25s; }
+.parcelas-container.open .parcela-item:nth-child(6) { transition-delay: 0.3s; }
+
+.parcela-item.fade-out {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.parcela-info {
+  color: #1c1c1e;
+}
+
+.parcela-vencida {
+  color: #ff3b30;
+  font-weight: 600;
+}
+
+.parcela-paga {
+  color: #34c759;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.parcela-btn {
+  background: #f2f2f7;
+  border: none;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #007aff;
+  transition: background 0.2s ease;
+}
+
+.parcela-btn:active {
+  background: #e5e5ea;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+.progress-bar {
+  height: 4px;
+  background: #e5e5ea;
+  border-radius: 10px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #000;
+  transition: width 0.4s ease;
+}
+
+/* =========================
+   SIMULAÇÃO PARCELAS
+========================= */
+.simulacao-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #eeeeee;
+  border-radius: 12px;
+  color: #444;
+  font-weight: 600;
+  text-align: center;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.25s ease;
+}
+
+.simulacao-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   TOAST
+========================= */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 16px 22px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(20px);
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================
+   SCROLLBAR CLEAN
+========================= */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 10px;
+}
+.progress-wrapper {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.progress-info span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-info small {
+  font-size: 12px;
+  color: #8e8e93;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34c759, #30d158);
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(.22,.61,.36,1);
+}
+
+.progress-info span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.progress-info span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.produto-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+
+.produto-card:active {
+  transform: scale(0.98);
+}
+
+.produto-card strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.produto-card small {
+  font-size: 12px;
+  color: #8e8e93;
+}
+
+.produto-valor {
+  font-weight: 600;
+  font-size: 14px;
+}
